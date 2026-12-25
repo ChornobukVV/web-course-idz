@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ІДЗ №1 — Зчитувач PDF</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>ІДЗ №1 — Зчитувач PDF</h1>
+    <p>Виберіть PDF зі стипендіальним рейтингом ХНУРЕ. Файл обробляється у браузері.</p>
+
+    <h2>Рейтинги ХНУРЕ</h2>
+    <ul>
+      <li><a href="https://nure.ua/studentam/stipendialniy-reyting/fakultet-kiu">Факультет КІІТ</a>:
+        <a href="https://nure.ua/wp-content/uploads/Rank_stipendiya/CEC/1_kurs_Bachelor/summer_2026/1-kurs-kiukiu.pdf">КІУКІу, 1 курс</a>,
+        <a href="https://nure.ua/wp-content/uploads/Rank_stipendiya/CEC/2_kurs_Bachelor/summer_2026/2-kurs-kiukiu.pdf">КІУКІу, 2 курс</a>
+        (весна 2026)</li>
+      <li><a href="https://nure.ua/wp-content/uploads/Rank_stipendiya/CS/1_kurs_Bachelor/summer_2025/pzpi.pdf">Факультет КН: ПЗПІ, весна 2025</a></li>
+      <li><a href="https://nure.ua/wp-content/uploads/Rank_stipendiya/IRTIS/1_kurs_Bachelor/autumn_2026/rejting-irtm-bakalavri-1-kurs-2026.pdf">Факультет ІРТМ: 1 курс, осінь 2026</a></li>
+      <li><a href="https://nure.ua/studentam/stipendialniy-reyting">Усі рейтинги ХНУРЕ</a></li>
+    </ul>
+
+    <label for="rating-file">Вибрати PDF із пристрою</label>
+    <input id="rating-file" type="file" accept=".pdf,application/pdf" disabled>
+    <p id="pdf-status" role="status">Готуємо зчитувач PDF…</p>
+
+    <section id="results" aria-labelledby="results-title" hidden>
+      <h2 id="results-title">Таблиця рейтингу</h2>
+      <label for="query">Пошук за П.І.Б. або групою</label>
+      <input id="query" type="search" placeholder="КІУКІу-25-1">
+      <p id="result-count" role="status"></p>
+      <div class="table-scroll" tabindex="0" aria-label="Таблиця рейтингу студентів">
+        <table aria-labelledby="results-title">
+          <thead>
+            <tr>
+              <th scope="col">№</th>
+              <th scope="col">П.І.Б.</th>
+              <th scope="col">Рейтинг</th>
+              <th scope="col">Група</th>
+              <th scope="col">Примітка</th>
+            </tr>
+          </thead>
+          <tbody id="rating-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <noscript>Для зчитування PDF потрібен JavaScript.</noscript>
+  </main>
+  <script type="module" src="pdf.mjs"></script>
+  <script>
+    if (location.protocol === "file:") {
+      document.querySelector("#pdf-status").textContent =
+        "Для роботи PDF.js відкрийте сторінку через HTTP-сервер (див. README.md).";
+    }
+  </script>
+</body>
+</html>

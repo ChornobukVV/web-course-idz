@@ -1,0 +1,20 @@
+body {
+  max-width: 58rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  color: #222;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+h1, h2 { line-height: 1.2; }
+a { color: #154b87; }
+label { display: block; margin-bottom: .25rem; font-weight: 600; }
+input { max-width: 100%; font: inherit; }
+input[type="search"] { padding: .25rem; }
+.error { color: #a01818; }
+.table-scroll { max-height: 28rem; overflow: auto; }
+table { width: 100%; min-width: 34rem; border-spacing: 0; border: 1px solid #ccc; }
+th, td { padding: .35rem .55rem; border-bottom: 1px solid #ddd; text-align: left; }
+th { position: sticky; top: 0; background: #eee; }
+tbody tr:nth-child(even) { background: #f7f7f7; }
+#pdf-status { overflow-wrap: anywhere; }

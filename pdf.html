@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Зчитувач PDF · ІДЗ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="shell" aria-label="Навігація">
+      <a class="brand" href="index.html">ІДЗ / Веб-розробка</a>
+      <a href="pdf.html" aria-current="page">Зчитувач PDF</a>
+      <a href="map.html">Карта України</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <p class="eyebrow">Завдання 01 · File API + PDF.js</p>
+    <h1>Зчитувач рейтингу студентів</h1>
+    <p class="lead">Виберіть PDF із текстовим шаром. Файл обробляється локально у браузері.</p>
+
+    <section class="panel" aria-labelledby="file-title">
+      <h2 id="file-title">Завантаження рейтингу</h2>
+      <p class="sources">
+        <a href="https://nure.ua/studentam/stipendialniy-reyting">Офіційні рейтинги ХНУРЕ</a>
+        <a href="https://nure.ua/wp-content/uploads/Rank_stipendiya/CS/1_kurs_Bachelor/summer_2025/pzpi.pdf">Приклад PDF: КН, весна 2025</a>
+        <a href="https://nure.ua/wp-content/uploads/Rank_stipendiya/IRTIS/1_kurs_Bachelor/autumn_2026/rejting-irtm-bakalavri-1-kurs-2026.pdf">Приклад PDF: ІРТМ, осінь 2026</a>
+      </p>
+      <label for="rating-file">Вибрати PDF із пристрою</label>
+      <input id="rating-file" type="file" accept=".pdf,application/pdf" disabled>
+      <p id="pdf-status" class="status" role="status">Готуємо зчитувач PDF…</p>
+    </section>
+
+    <section id="results" class="panel" aria-labelledby="results-title" hidden>
+      <h2 id="results-title">Таблиця рейтингу</h2>
+      <label for="query">Пошук за П.І.Б. або групою</label>
+      <input id="query" type="search" placeholder="Наприклад, ПЗПІ-24-3">
+      <p id="result-count" class="muted" role="status"></p>
+      <div class="table-scroll" tabindex="0" aria-label="Таблиця рейтингу студентів">
+        <table aria-labelledby="results-title">
+          <thead>
+            <tr>
+              <th scope="col">№</th>
+              <th scope="col">П.І.Б.</th>
+              <th scope="col">Рейтинг</th>
+              <th scope="col">Група</th>
+              <th scope="col">Додаткова інформація</th>
+            </tr>
+          </thead>
+          <tbody id="rating-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <noscript>Для зчитування PDF потрібен JavaScript.</noscript>
+  </main>
+  <script type="module" src="pdf.mjs"></script>
+  <script>
+    if (location.protocol === "file:") {
+      document.querySelector("#pdf-status").textContent =
+        "Для роботи PDF.js відкрийте сторінку через HTTP-сервер (див. README.md).";
+    }
+  </script>
+</body>
+</html>
