@@ -49,6 +49,7 @@ function selectRegion(region) {
   overlay.replaceChildren(...unit.map(({ points }) => {
     const polygon = document.createElementNS(overlay.namespaceURI, "polygon");
     polygon.setAttribute("points", points.join(","));
+    polygon.setAttribute("vector-effect", "non-scaling-stroke");
     return polygon;
   }));
 }

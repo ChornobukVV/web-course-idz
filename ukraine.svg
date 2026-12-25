@@ -30,7 +30,7 @@
     <path fill="#1f5683" d="M473,177 469,172 469,169 473,166 473,164 468,162 468,165 460,166 460,168 455,163 447,164 449,165 447,165 445,168 444,174 449,172 454,178 454,179 459,182 462,190 464,188 463,185 464,184 463,179 467,180 468,177 471,178 471,177Z M449,169 448,170 448,169Z"/>
     <path fill="#1f5683" d="M596,570 594,582 587,591 588,601 597,613 617,623 620,609 628,607 627,603 621,593 619,594 618,592 621,587 618,585 613,586 613,583 616,580Z"/>
   </g>
-  <g fill="#214665" font-family="system-ui, sans-serif" font-size="13" font-weight="650" text-anchor="middle" dominant-baseline="middle">
+  <g fill="#214665" font-family="system-ui, sans-serif" font-size="13" style="font-weight: 650" text-anchor="middle" dominant-baseline="middle">
     <text x="161" y="296">Івано-Франк.</text>
     <text x="662" y="543">АР Крим</text>
     <text x="174" y="119">Волинська</text>
